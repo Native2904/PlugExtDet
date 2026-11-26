@@ -6,7 +6,25 @@ PlugExtDet (*Plugin Extension Detector*) reads the plugin sections of your `winc
 
 A standalone 64‑bit exe (plus a small 32‑bit helper). No installation, no registry, no runtime to install. Freeware.
 
-**New in 2.18.2:** placeholder %t for own commands (e.g. search a missing file with Everything), right-click in the lower field, fixes.
+**New in 2.26.0:** findings check the keyboard shortcuts ([Shortcuts], [ShortcutsWin]) – em_ commands against usercmd.ini, cm_ commands against TOTALCMD.INC; right-click on a finding in any button bar › "In TC: Change button bar…" opens that bar in TC's button bar editor; button bars and the menu file open in the editor only as a view copy (TC numbers the entries); Settings › Colors – the 12 colors of Light and Dark can be changed; File › PlugExtDet folder only opens the folder; the ANSI check of 32-bit plugins is remembered in PlugExtDet.cache.
+
+**2.25.0:** findings: own areas for user commands and the menu file, column “Fix” can be hidden, paths as written in the file; Alt+underlined letter opens a tab; Ctrl+Shift+F hides plugins without a search match; filter and overview also in the context menu (Shift+F10); own commands: PATH read fresh, environment variables anywhere in the command, clear message if a program is not in the PATH; status bar paths selectable; File › Open settings file; variables %PLUGEXTDET_PATH% and %PLUGEXTDET_INI%.
+
+**2.24.0:** findings are collected in the background from start – the window stays usable, progress in the status bar; own commands: submenus with `\` in the name, up to 50 commands, `|` stays in the command; Alt+Tab returns to the last field; Alt+letter opens the menu from every field; color Standard follows the Windows dark mode, selection readable as in Explorer; Ukrainian help by beb.
+
+**2.23.0:** font size adjustable (Settings › View); the finding “paths not uniform” names the entries and jumps to the first; installing warns if the existing plugin sits in a folder of the wrong type; plugins with a fixed load error are no longer asked again on every F5, and the query cache survives updates.
+
+**2.22.0:** drag the Lister order with the mouse; move a plugin from a wrong folder to the matching one (right-click on the orange path, with preview); select several findings to copy them or open them as a text file.
+
+**2.21.1:** button bar check without false alarms for URLs/protocols and `OPENLANGUAGEFILE .MNU`; reads the Parameters field; default bar next to wincmd.ini (thanks petermad).
+
+**2.21.0:** Settings › Button bars – switch the button bar check off, or untick single bars in a tree; right-click on a button bar finding › "Do not check bar …". Findings in sub-bars show where the bar is opened from.
+
+**2.20.0:** much faster with many plugins – query results are kept in `PlugExtDet.cache`, so start and F5 only ask plugins whose file has changed (Shift+F5 asks all again); a second try on time-out; findings filters, tab switches and the inventory need far fewer file accesses.
+
+**2.19.0:** em_ commands from the language/menu INI, TC language detection with own names and WCMD_CZ, faster findings, keyboard improvements (search ring, letter jump on tabs).
+
+**2.18.2:** placeholder %t for own commands (e.g. search a missing file with Everything), right-click in the lower field, fixes.
 
 **2.18.1:** Czech help (PlugExtDet_cze.chm) – opens when PED runs in Czech.
 
@@ -100,7 +118,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - **Mark as checked** (Ins) – intended oddities stay out of the way until something changes
 - **Gap in `[ListerModes]`** – TC stops reading view modes at the first empty entry; PlugExtDet finds it and closes the gap
 - **Detect string too long** – TC reads only about 2 KB of a detect string; longer ones are reported and never written
-- **Folder check** – plugins in a folder that doesn't match their type are shown in orange
+- **Folder check** – plugins in a folder that doesn't match their type are shown in orange; right-click › *Move to matching folder…* moves the folder and changes all paths when saving (can be switched off)
 - **Leftovers** – sections in plugin INIs (e.g. `pkplugin.ini`) without a matching plugin
 - **Not installed** – plugin files in the plugins folder that are in no INI
 - **Fields of missing plugins** – column views, tooltips or thumbnails that use a plugin which is not installed
@@ -110,7 +128,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - Shown as symbols with a count in the extra column *Used in*, spelled out in the tooltip, the detail field and the plugin info – so you know what would be missing before you remove a plugin
 
 ### Install and uninstall
-- **Install** from a folder, `pluginst.inf`, a plugin file or the downloaded **ZIP, RAR or 7z** (Ctrl+I, or a TC button with `/install "%P%N"`)
+- **Install** from a folder, `pluginst.inf`, a plugin file or the downloaded **ZIP, RAR or 7z** (Ctrl+I, or a TC button with `/install %P%S`)
 - Archives are unpacked with **TC's own DLLs** (LIBDEFLATE64, UNRAR64, TC7Z64) in a separate process; paths with `..`, links, encrypted entries and archive bombs are refused
 - The dialog shows files (32/64 bit), target (editable), extensions and a **check**: who comes first, which extensions another plugin already has; updates keep your own detect string on request and **never overwrite your own settings files** (`.ini`, `.xml`, `.cfg`, `.json`, `.db` – box "Keep my settings")
 - Files still loaded by TC are renamed and replaced; if anything fails, everything is put back
@@ -123,8 +141,8 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - **tc (pseudo)** – TC's own basic fields (size, dates, attributes, version, comment …), read by PlugExtDet from Windows, with the real field reference `[=tc.…]`
 - Matching plugins are asked in the background, each in its own short-lived process with a time limit; others on request; nothing is ever written
 - Units on request, ready field reference `[=plugin.field]` to copy
-- Call it from a TC button: `PlugExtDet.exe /preview "%P%N"` – a running PlugExtDet receives the file
-- **Check Lister** (`/lister "%P%N"`) – all Lister plugins for one file in TC's order: what TC decides first (view mode, own viewer, blocks), *matches with F3*, *only with key 4*, *does not match* – each with its reason, the detect string part by part, and the **key 4 cycle**; right-click: *Always use … for .EXT* or *Move before the other candidates*
+- Call it from a TC button: `PlugExtDet.exe /preview %P%N` – a running PlugExtDet receives the file
+- **Check Lister** (`/lister %P%N`) – all Lister plugins for one file in TC's order: what TC decides first (view mode, own viewer, blocks), *matches with F3*, *only with key 4*, *does not match* – each with its reason, the detect string part by part, and the **key 4 cycle**; right-click: *Always use … for .EXT* or *Move before the other candidates*
 
 ### Fix
 - **Checkboxes** – switch single extensions on or off
@@ -132,7 +150,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - **Take the plugin's detect string** with one click, or edit any entry as text (F4) and delete it (Del) – the TC way
 - **Packer extensions** – add, remove and rename them in the F4 window, like the old TC Plugins Manager; capabilities as check boxes
 - **Edit with help** – a syntax line checks the detect string while you type, Tab completes keywords and extensions, and PlugExtDet asks before you apply a faulty string
-- **Change the order** of Lister and Content plugins – select several, move them together, gather scattered ones into a block (Ctrl+↑/↓, Ctrl+Home/End)
+- **Change the order** of Lister and Content plugins – select several, move them together, gather scattered ones into a block (Ctrl+↑/↓, Ctrl+Home/End); Lister also by dragging with the mouse. For Lister the order decides which plugin TC asks first; for Content it only sets the order in TC's selection menus
 - **Deactivate** a plugin without touching its files – the entry is kept and can be activated again at its old place
 - **Remembers** extensions you added yourself and later unchecked, so they can be switched back on
 
@@ -153,13 +171,13 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - If the INI is changed outside PlugExtDet (by hand or by TC), it offers to read it again
 
 ### Comfort
-- Colors: Standard (Windows), Light, Dark (eggshell text) – dark title bar on Windows 10/11, high contrast respected
+- Colors: Standard (Windows, light or dark mode), Light, Dark (eggshell text) – dark title bar on Windows 10/11, high contrast respected; Light and Dark adjustable in Settings › Colors (stored in PlugExtDet.ini [ColorsLight]/[ColorsDark] as decimal values like TC)
 - Help as CHM with *I want to …* tasks, a reference for every key and menu, background and terms A–Z (F1 opens the page of the current tab, Shift+F1 the symbols)
 - **Find** (Ctrl+F) highlights every match in yellow, like Explorer
 - **Key bar** at the bottom like in TC
-- English and German built in; Russian, Ukrainian, Czech, Danish and French included as example files; any language can be added. Help in English, German and French – PlugExtDet opens the help in the chosen language if it exists
+- English and German built in; Russian, Ukrainian, Czech, Danish and French included as language files; any language can be added. Help in English, German, Czech, French and Ukrainian – PlugExtDet opens the help in the chosen language if it exists
 - Language follows TC automatically and can be switched without restart
-- Resizable panes, sortable columns, own commands in the context menu
+- Resizable panes, sortable columns, own commands (up to 50, submenus with `\` in the name) in the context menu
 - Long paths are shortened in the middle; the tooltip shows the full path
 
 ## Requirements
@@ -172,7 +190,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 1. Unpack the zip into any folder, keep the files together
 2. Start `PlugExtDet.exe` – it finds TC's `wincmd.ini` by itself (or *File › Open wincmd.ini…*)
 3. Look at the **Findings** tab first – it's the quickest overview
-4. Optional: TC buttons with `/preview "%P%N"`, `/lister "%P%N"` or `/install "%P%N"` for the file under the cursor
+4. Optional: TC buttons with `/preview %P%N`, `/lister %P%N` or `/install %P%S` for the file under the cursor
 
 Nothing is written until you press **Ctrl+S** and confirm the preview.
 
@@ -193,9 +211,13 @@ Nothing is written until you press **Ctrl+S** and confirm the preview.
 | Ctrl+I | Install plugin |
 | Ctrl+U | Uninstall or disable plugin |
 | Ctrl+F, F3 | Find, next match |
+| Ctrl+Shift+F | Filter: show only plugins matching the search |
+| Alt+underlined letter | Open tab |
+| Shift+F10 on a tab or list | Context menu (filter, overview) |
 | Ctrl+S | Save changes |
 | Ctrl+E | Settings |
-| F5 | Reload |
+| F5 | Reload (plugins are only asked again if their file has changed) |
+| Shift+F5 | Reload and ask all plugins again |
 
 ## Files
 
@@ -203,19 +225,20 @@ Nothing is written until you press **Ctrl+S** and confirm the preview.
 |---|---|
 | `PlugExtDet.exe` | the program |
 | `PlugExtDet32.exe` | helper that asks 32-bit-only plugins (started by PlugExtDet.exe only) |
-| `Language\*_example.lng` | translations as examples (UTF-16) – remove `_example` from the name to use one |
-| `PlugExtDet_eng.chm`, `PlugExtDet_deu.chm`, `PlugExtDet_fra.chm`, `PlugExtDet_cze.chm` | help |
+| `Language\*.lng` | translations (UTF-16); `eng_example.lng` is the template for a new language |
+| `PlugExtDet_eng.chm`, `PlugExtDet_deu.chm`, `PlugExtDet_cze.chm`, `PlugExtDet_fra.chm`, `PlugExtDet_ukr.chm` | help |
 | `PlugExtDet.ini` | settings, remembered and deactivated entries, plugins skipped in the preview; created on first start |
 | `PlugExtDet.inventory.ini`, `PlugExtDet.log` | inventory and change log |
+| `PlugExtDet.cache` | stored query results (may be deleted at any time) |
 | `Backups\` | backups made before every save |
 
 If the program folder is write-protected, the data files go to `%APPDATA%\PlugExtDet`.
 
 ## Translations
 
-Every language is its own file in the folder `Language`. They are shipped as **examples** only – `rus_example.lng`, `ukr_example.lng`, `cze_example.lng`, `dan_example.lng` and `eng_example.lng` (all English, as a template). PlugExtDet never reads a file with "example" in its name.
+Every language is its own file in the folder `Language`. Shipped are `rus.lng`, `ukr.lng`, `cze.lng`, `dan.lng` and `fra.lng`; the language is chosen in the settings. An update overwrites these files – back up a language file you have changed yourself beforehand.
 
-**To use a language:** rename the file and remove `_example`, e.g. `ukr_example.lng` → `ukr.lng`. An update only brings new `*_example.lng` files, so your own file is never overwritten. After an update, compare it with the new example file and copy over the lines you are missing.
+`eng_example.lng` holds all texts in English, as a template for a new language. PlugExtDet never reads a file with "example" in its name; `*_example.lng` files from older versions can be deleted.
 
 The language is the section name in the first line, e.g. `[ukr]` – the same code as TC's language file (`WCMD_UKR.LNG` → `ukr`); the file name does not matter. With *auto*, PlugExtDet follows TC's language.
 
