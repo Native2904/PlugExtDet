@@ -6,7 +6,11 @@ PlugExtDet (*Plugin Extension Detector*) reads the plugin sections of your `winc
 
 A standalone 64‑bit exe (plus a small 32‑bit helper). No installation, no registry, no runtime to install. Freeware.
 
-**New in 2.28.0:** install dialog redesigned – compact, in system colours, sized to its content; findings: filter by sort, “Show only this sort” / “findings for this plugin”, Ins marks all selected findings as checked, “updated” findings expire with the highlight days; button bars: Lister calls with a plugin name (/S=L:P…) are checked, with a suggestion for typing errors; packer plugins: capabilities are compared with the functions the DLL exports; packer lines without a number are read; findings: keyboard shortcuts open TC’s Misc. page, a rule in [ListerModes] that points to the wrong plugin can be removed; plugin list: typing letters jumps to the plugin name, F2 also works while filtered; TC menu: in the order of TC’s configuration tree, new “Custom tooltips…” and “Settings files” (every settings file PED reads, opens in the editor), help for the ZIP and 7-Zip packer; Help › Keyboard shortcuts; duplicate settings file: both dates shown, “Compare both (TC)”; “Open in TC” opens the plugin folder.
+**New in 2.29.1:** Inventory tab – a new field “Reading time (all plugins)” to the right of the change log records date, number of plugins and duration each time all plugins have been queried (first start, Shift+F5), newest on top; progress panel – in a narrow window the names of the steps are no longer cut off on the left.
+
+**2.29.0:** progress of the plugin query – a panel rolls down over the lists and shows bar, percent, time left and the plugins being asked, for all tabs together; Esc or a click hides it, the query goes on and the status bar counts. Faster: up to four plugins are asked at the same time, each still in its own process; a plugin that reports an error is asked again on its own.
+
+**2.28.0:** install dialog redesigned – compact, in system colours, sized to its content; findings: filter by sort, “Show only this sort” / “findings for this plugin”, Ins marks all selected findings as checked, “updated” findings expire with the highlight days; button bars: Lister calls with a plugin name (/S=L:P…) are checked, with a suggestion for typing errors; packer plugins: capabilities are compared with the functions the DLL exports; packer lines without a number are read; findings: keyboard shortcuts open TC’s Misc. page, a rule in [ListerModes] that points to the wrong plugin can be removed; plugin list: typing letters jumps to the plugin name, F2 also works while filtered; TC menu: in the order of TC’s configuration tree, new “Custom tooltips…” and “Settings files” (every settings file PED reads, opens in the editor), help for the ZIP and 7-Zip packer; Help › Keyboard shortcuts; duplicate settings file: both dates shown, “Compare both (TC)”; “Open in TC” opens the plugin folder.
 
 **2.27.0:** internal clean-up of the source code – no visible changes.
 
@@ -222,6 +226,7 @@ Nothing is written until you press **Ctrl+S** and confirm the preview.
 | Ctrl+E | Settings |
 | F5 | Reload (plugins are only asked again if their file has changed) |
 | Shift+F5 | Reload and ask all plugins again |
+| Esc (during the query) | Hide the progress panel; the query goes on |
 
 ## Files
 
