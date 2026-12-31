@@ -6,7 +6,9 @@ PlugExtDet (*Plugin Extension Detector*) reads the plugin sections of your `winc
 
 A standalone 64‑bit exe (plus a small 32‑bit helper). No installation, no registry, no runtime to install. Freeware.
 
-**New in 2.29.1:** Inventory tab – a new field “Reading time (all plugins)” to the right of the change log records date, number of plugins and duration each time all plugins have been queried (first start, Shift+F5), newest on top; progress panel – in a narrow window the names of the steps are no longer cut off on the left.
+**New in 2.30.0:** Preview tab, new view *Check packer* (`/packer %P%N`) – which packer plugins recognize one file by content, how many files they list, and which one is expected with Ctrl+PgDn according to tests; right-click: register the plugin for the extension, move it before the others, or add all packers that opened the file to TC's context menu; Packer tab – rows “context menu” and “tested” on the right, the search finds them too; TC › Settings files also shows the file with `[Associations]`; 32-bit files that are already known are no longer opened again for the ANSI check; after changes made in PlugExtDet itself, the message about an INI changed outside no longer appears by mistake.
+
+**2.29.1:** Inventory tab – a new field “Reading time (all plugins)” to the right of the change log records date, number of plugins and duration each time all plugins have been queried (first start, Shift+F5), newest on top; progress panel – in a narrow window the names of the steps are no longer cut off on the left.
 
 **2.29.0:** progress of the plugin query – a panel rolls down over the lists and shows bar, percent, time left and the plugins being asked, for all tabs together; Esc or a click hides it, the query goes on and the status bar counts. Faster: up to four plugins are asked at the same time, each still in its own process; a plugin that reports an error is asked again on its own.
 
@@ -151,6 +153,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - Units on request, ready field reference `[=plugin.field]` to copy
 - Call it from a TC button: `PlugExtDet.exe /preview %P%N` – a running PlugExtDet receives the file
 - **Check Lister** (`/lister %P%N`) – all Lister plugins for one file in TC's order: what TC decides first (view mode, own viewer, blocks), *matches with F3*, *only with key 4*, *does not match* – each with its reason, the detect string part by part, and the **key 4 cycle**; right-click: *Always use … for .EXT* or *Move before the other candidates*
+- **Check packer** (`/packer %P%N`) – hands one file (e.g. a setup EXE) to every packer plugin: *recognizes the file by content*, *no detection by content*, *does not recognize the file*, with the number of files listed; the plugin expected with Ctrl+PgDn according to tests (TC 64‑bit) is marked; right-click: *Register … for .EXT*, *Move before the others*, *Add these packers to TC's context menu*. Nothing is unpacked, the file is only read
 
 ### Fix
 - **Checkboxes** – switch single extensions on or off
@@ -198,7 +201,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 1. Unpack the zip into any folder, keep the files together
 2. Start `PlugExtDet.exe` – it finds TC's `wincmd.ini` by itself (or *File › Open wincmd.ini…*)
 3. Look at the **Findings** tab first – it's the quickest overview
-4. Optional: TC buttons with `/preview %P%N`, `/lister %P%N` or `/install %P%S` for the file under the cursor
+4. Optional: TC buttons with `/preview %P%N`, `/lister %P%N`, `/packer %P%N` or `/install %P%S` for the file under the cursor
 
 Nothing is written until you press **Ctrl+S** and confirm the preview.
 
