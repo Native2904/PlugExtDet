@@ -1,12 +1,16 @@
 # PlugExtDet
 
-**Check, understand, manage and install the plugins of Total Commander – safely, with a preview for every change.**
+**Check, understand, manage and install the plugins of Total Commander – safely, with a backup before every change.**
 
-PlugExtDet (*Plugin Extension Detector*) reads the plugin sections of your `wincmd.ini`, asks every plugin which file types it actually handles, and shows where the two disagree. It also explains why Lister picks a plugin – or doesn't –, shows where content plugin fields are used, and previews what each content plugin delivers for a file. Every fix goes through a preview, a backup and a verified write.
+PlugExtDet (*Plugin Extension Detector*) reads the plugin sections of your `wincmd.ini`, asks every plugin which file types it actually handles, and shows where the two disagree. It also explains why Lister picks a plugin – or doesn't –, shows where content plugin fields are used, and previews what each content plugin delivers for a file. Plugin entries are changed with a preview, a backup and a verified write.
 
 A standalone 64‑bit exe (plus a small 32‑bit helper). No installation, no registry, no runtime to install. Freeware.
 
-**New in 2.30.0:** Preview tab, new view *Check packer* (`/packer %P%N`) – which packer plugins recognize one file by content, how many files they list, and which one is expected with Ctrl+PgDn according to tests; right-click: register the plugin for the extension, move it before the others, or add all packers that opened the file to TC's context menu; Packer tab – rows “context menu” and “tested” on the right, the search finds them too; TC › Settings files also shows the file with `[Associations]`; 32-bit files that are already known are no longer opened again for the ANSI check; after changes made in PlugExtDet itself, the message about an INI changed outside no longer appears by mistake.
+**New in 2.31.0:** new tab *Links* – internal associations, button bars, user commands and shortcut keys: where each entry leads and which ones are dead; the first three can be changed and deleted, the first two also sorted, with a backup and while TC stays open; “With plugins only” shows the entries that call a plugin; “as in Windows” names the program set in Windows. *Check packer* – a checklist for TC's context menu: choose the packers you want, see what is already there, remove entries, sort them and preview the menu; plugins that recognize a file but do not open it have their own group; CAB, RAR, GZ and TAR are expected to be opened by TC itself. Findings – dead internal associations are reported, Enter jumps to the *Links* tab. The tabs can be dragged to another place.
+
+**2.30.1** (not released separately, included in 2.31.0): “Show in editor” – an own command that starts and ends with a quotation mark (e.g. for Notepad++) also works after restarting PlugExtDet; commands already damaged by this are repaired at start (thanks to nemo9-9); *Check packer* – signed setup programs with a ZIP inside are recognized, TC itself is then expected with Ctrl+PgDn.
+
+**2.30.0:** Preview tab, new view *Check packer* (`/packer %P%N`) – which packer plugins recognize one file by content, how many files they list, and which one is expected with Ctrl+PgDn according to tests; right-click: register the plugin for the extension, move it before the others, or add all packers that opened the file to TC's context menu; Packer tab – rows “context menu” and “tested” on the right, the search finds them too; TC › Settings files also shows the file with `[Associations]`; 32-bit files that are already known are no longer opened again for the ANSI check; after changes made in PlugExtDet itself, the message about an INI changed outside no longer appears by mistake.
 
 **2.29.1:** Inventory tab – a new field “Reading time (all plugins)” to the right of the change log records date, number of plugins and duration each time all plugins have been queried (first start, Shift+F5), newest on top; progress panel – in a narrow window the names of the steps are no longer cut off on the left.
 
@@ -85,8 +89,8 @@ A standalone 64‑bit exe (plus a small 32‑bit helper). No installation, no re
 **2.0:** install and uninstall plugins (also from ZIP, RAR and 7z), *Check Lister* – which Lister plugin shows a file and why, gaps in `[ListerModes]` found and closed, detect strings longer than TC reads (~2 KB) caught, 32‑bit plugins queried, yellow search highlight, key bar, a completely new help.
 
 ```
- Lister │ Content │ Packer │ File system │ Inventory │ Findings │ Preview
-────────┴─────────┴────────┴─────────────┴───────────┴──────────┴─────────
+ Lister │ Content │ Packer │ File system │ Inventory │ Findings │ Links │ Preview
+────────┴─────────┴────────┴─────────────┴───────────┴──────────┴───────┴─────────
  #  Plugin        Check   Path                      │ Extension  Status
  0  ImageViewer    ±      %COMMANDER_PATH%\wlx\…    │ ☑ PDF      active
  1  MarkdownView   =      %COMMANDER_PATH%\wlx\…    │ ☑ DJVU     active, not from plugin
@@ -133,6 +137,15 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - **Not installed** – plugin files in the plugins folder that are in no INI
 - **Fields of missing plugins** – column views, tooltips or thumbnails that use a plugin which is not installed
 
+### Links
+**Why a Links tab?** A plugin only helps if something calls it. Internal associations, buttons, user commands and shortcut keys can do that, so PlugExtDet shows where they lead and which ones are dead.
+
+- **Four views** – internal associations (`[Associations]`), button bars, user commands (`usercmd.ini` and the menu file), shortcut keys; dead entries are red
+- **Problems only** / **With plugins only** – the second one keeps the entries that call a plugin and names it, also through `em_` commands and column views
+- **Change, delete, sort** – F4, Del, Ctrl+↑/↓; every change is written at once, with a backup, and read back; TC stays open. Shortcut keys are view only, new entries are created in TC
+- **Preview of the context menu** – shows your own entries for a file type before you look in TC
+- **as in Windows: …** – names the program Windows starts for the file type; PlugExtDet only reads this and never changes associations of Windows
+
 ### Used in (content plugins)
 - Where TC uses a content plugin's fields: column views, tooltips, thumbnails, searches, rename templates
 - Shown as symbols with a count in the extra column *Used in*, spelled out in the tooltip, the detail field and the plugin info – so you know what would be missing before you remove a plugin
@@ -153,7 +166,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - Units on request, ready field reference `[=plugin.field]` to copy
 - Call it from a TC button: `PlugExtDet.exe /preview %P%N` – a running PlugExtDet receives the file
 - **Check Lister** (`/lister %P%N`) – all Lister plugins for one file in TC's order: what TC decides first (view mode, own viewer, blocks), *matches with F3*, *only with key 4*, *does not match* – each with its reason, the detect string part by part, and the **key 4 cycle**; right-click: *Always use … for .EXT* or *Move before the other candidates*
-- **Check packer** (`/packer %P%N`) – hands one file (e.g. a setup EXE) to every packer plugin: *recognizes the file by content*, *no detection by content*, *does not recognize the file*, with the number of files listed; the plugin expected with Ctrl+PgDn according to tests (TC 64‑bit) is marked; right-click: *Register … for .EXT*, *Move before the others*, *Add these packers to TC's context menu*. Nothing is unpacked, the file is only read
+- **Check packer** (`/packer %P%N`) – hands one file (e.g. a setup EXE) to every packer plugin: *recognizes and opens the file*, *recognizes the file, but does not open it*, *no detection by content*, *does not recognize the file*, with the number of files listed; the plugin expected with Ctrl+PgDn according to tests (TC 64‑bit) is marked; right-click: *Register … for .EXT*, *Move before the others*, *Packers in TC's context menu for .EXT* – a checklist to add, remove, sort and preview the entries. Nothing is unpacked, the file is only read
 
 ### Fix
 - **Checkboxes** – switch single extensions on or off
@@ -186,6 +199,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 - Help as CHM with *I want to …* tasks, a reference for every key and menu, background and terms A–Z (F1 opens the page of the current tab, Shift+F1 the symbols)
 - **Find** (Ctrl+F) highlights every match in yellow, like Explorer
 - **Key bar** at the bottom like in TC
+- **Tabs in your order** – drag them, or Ctrl+←/→ with the focus on the tabs
 - English and German built in; Russian, Ukrainian, Czech, Danish and French included as language files; any language can be added. Help in English, German, Czech, French and Ukrainian – PlugExtDet opens the help in the chosen language if it exists
 - Language follows TC automatically and can be switched without restart
 - Resizable panes, sortable columns, own commands (up to 50, submenus with `\` in the name) in the context menu
@@ -203,7 +217,7 @@ PlugExtDet makes these visible – and fixable – in a few seconds.
 3. Look at the **Findings** tab first – it's the quickest overview
 4. Optional: TC buttons with `/preview %P%N`, `/lister %P%N`, `/packer %P%N` or `/install %P%S` for the file under the cursor
 
-Nothing is written until you press **Ctrl+S** and confirm the preview.
+Plugin entries are only written when you press **Ctrl+S** and confirm the preview. Changes in the *Links* tab and in the packer checklist are written at once, always with a backup.
 
 ## Keys
 
@@ -212,6 +226,8 @@ Nothing is written until you press **Ctrl+S** and confirm the preview.
 | F1 / Shift+F1 | Help / Legend |
 | F4 | Edit entry |
 | Del | Delete entry (or uncheck extension) |
+| F4, Del, Ctrl+↑ / Ctrl+↓ (Links tab) | Change, delete, move the entry – written at once, with a backup |
+| Ctrl+← / Ctrl+→ (focus on the tabs) | Move the tab |
 | Ins | Mark finding as checked; Packer tab: add extension |
 | Ctrl+↑ / Ctrl+↓ | Move selected plugins up / down (Lister, Content) |
 | Ctrl+Home / Ctrl+End | Move selected plugins to top / bottom |
